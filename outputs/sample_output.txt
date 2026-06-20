@@ -1,0 +1,54 @@
+═══════════════════════════════════════════════════════════════════
+   ANOMALY DETECTION — OPERATIONAL MONITORING REPORT
+═══════════════════════════════════════════════════════════════════
+
+  Monitoring Period: 2026-06-20 00:00 to 2026-06-20 23:59
+  Total Data Points: 1,440
+  Anomalies Detected: 23 (1.6%)
+
+───────────────────────────────────────────────────────────────────
+  ANOMALY BREAKDOWN
+───────────────────────────────────────────────────────────────────
+
+  Type                  Count    Severity    Avg Score
+  ─────────────────────────────────────────────────────────────
+  CPU Spike             8        HIGH        0.94
+  Memory Leak           5        CRITICAL    0.97
+  Network Timeout       6        MEDIUM      0.82
+  Disk Usage            4        HIGH        0.91
+
+───────────────────────────────────────────────────────────────────
+  TOP ANOMALIES
+───────────────────────────────────────────────────────────────────
+
+  Timestamp              Metric      Value     Expected    Score   Severity
+  ──────────────────────────────────────────────────────────────────────────
+  2026-06-20 09:15:00    CPU_%       98.2      45.0        0.98    🚨 CRITICAL
+  2026-06-20 14:32:00    Memory_%    96.8      62.0        0.97    🚨 CRITICAL
+  2026-06-20 11:45:00    Disk_%      94.5      70.0        0.94    ⚠️ HIGH
+  2026-06-20 16:20:00    Latency_ms  2847      150         0.91    ⚠️ HIGH
+  2026-06-20 08:05:00    Error_Rate  12.4      1.2         0.89    ⚠️ HIGH
+
+───────────────────────────────────────────────────────────────────
+  FEATURE IMPORTANCE
+───────────────────────────────────────────────────────────────────
+
+  1. network_latency_ms    285.4%  (highest deviation)
+  2. cpu_percent           118.2%
+  3. memory_percent         56.1%
+  4. disk_percent           35.0%
+  5. error_rate             933.3%
+  6. request_count          12.8%
+
+───────────────────────────────────────────────────────────────────
+  RECOMMENDATIONS
+───────────────────────────────────────────────────────────────────
+
+  🚨 CRITICAL: Investigate memory leak in service-3
+  ⚠️  HIGH: Check disk space on server-2
+  ⚠️  HIGH: Review CPU-intensive processes
+  ℹ️  MEDIUM: Monitor network latency trends
+
+═══════════════════════════════════════════════════════════════════
+  END OF REPORT
+═══════════════════════════════════════════════════════════════════
